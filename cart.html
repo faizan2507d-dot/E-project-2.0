@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Maru Dry Fruits Bazaar - Cart</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="" name="keywords">
+        <meta content="" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;800&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+        
+        <style>
+            /* Cart Specific Styles */
+            .cart-page-header {
+                background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #A0522D 100%);
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .cart-page-header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: url('img/dry-fruits-bg.jpg') no-repeat center center;
+                background-size: cover;
+                opacity: 0.1;
+            }
+            
+            .cart-table {
+                background: linear-gradient(145deg, #f9f3e9, #fff);
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+            }
+            
+            .cart-table thead {
+                background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            }
+            
+            .cart-table thead th {
+                color: white;
+                font-weight: 600;
+                padding: 20px 15px;
+                border: none;
+                font-family: 'Raleway', sans-serif;
+            }
+            
+            .cart-table tbody tr {
+                transition: all 0.3s ease;
+                border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+            }
+            
+            .cart-table tbody tr:hover {
+                background: rgba(255, 248, 225, 0.5);
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(139, 69, 19, 0.1);
+            }
+            
+            .cart-table tbody td {
+                padding: 20px 15px;
+                vertical-align: middle;
+                border: none;
+            }
+            
+            .cart-product-img {
+                width: 80px;
+                height: 80px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 3px solid #FFD700;
+                box-shadow: 0 4px 10px rgba(210, 105, 30, 0.3);
+                transition: all 0.3s ease;
+            }
+            
+            .cart-product-img:hover {
+                transform: scale(1.1);
+                border-color: #8B4513;
+            }
+            
+            .quantity-control {
+                background: linear-gradient(145deg, #fff, #f9f3e9);
+                border-radius: 25px;
+                padding: 5px;
+                border: 2px solid rgba(139, 69, 19, 0.2);
+            }
+            
+            .quantity-btn {
+                width: 35px;
+                height: 35px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+                border: none;
+                color: #8B4513;
+                font-weight: bold;
+                transition: all 0.3s ease;
+            }
+            
+            .quantity-btn:hover {
+                transform: scale(1.1);
+                box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+            }
+            
+            .quantity-input {
+                width: 50px;
+                text-align: center;
+                border: none;
+                background: transparent;
+                font-weight: bold;
+                color: #8B4513;
+            }
+            
+            .remove-btn {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+                border: none;
+                color: white;
+                transition: all 0.3s ease;
+            }
+            
+            .remove-btn:hover {
+                transform: rotate(90deg) scale(1.1);
+                box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            }
+            
+            .cart-summary {
+                background: linear-gradient(145deg, #f9f3e9, #fff);
+                border-radius: 15px;
+                padding: 30px;
+                box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+                border: 2px solid rgba(255, 215, 0, 0.3);
+            }
+            
+            .cart-summary h3 {
+                color: #8B4513;
+                font-weight: 800;
+                font-family: 'Raleway', sans-serif;
+                position: relative;
+                padding-bottom: 15px;
+                margin-bottom: 25px;
+            }
+            
+            .cart-summary h3::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 60px;
+                height: 3px;
+                background: linear-gradient(90deg, #8B4513 0%, #D2691E 100%);
+                border-radius: 2px;
+            }
+            
+            .summary-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 0;
+                border-bottom: 1px dashed rgba(139, 69, 19, 0.2);
+            }
+            
+            .summary-item:last-child {
+                border-bottom: 2px solid #8B4513;
+                font-weight: bold;
+                font-size: 1.2rem;
+            }
+            
+            .coupon-section {
+                background: linear-gradient(145deg, rgba(139, 69, 19, 0.05), rgba(210, 105, 30, 0.05));
+                border-radius: 15px;
+                padding: 25px;
+                margin-bottom: 30px;
+                border: 2px dashed rgba(139, 69, 19, 0.3);
+            }
+            
+            .coupon-input {
+                background: rgba(255, 255, 255, 0.9);
+                border: 2px solid #D2691E;
+                border-radius: 25px;
+                padding: 12px 25px;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+            }
+            
+            .coupon-input:focus {
+                box-shadow: 0 0 0 3px rgba(210, 105, 30, 0.3);
+                border-color: #8B4513;
+            }
+            
+            .empty-cart {
+                text-align: center;
+                padding: 60px 20px;
+            }
+            
+            .empty-cart-icon {
+                font-size: 5rem;
+                color: #D2691E;
+                margin-bottom: 20px;
+                opacity: 0.7;
+            }
+            
+            .btn-continue-shopping {
+                background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+                color: white;
+                border: none;
+                padding: 12px 30px;
+                border-radius: 25px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+            
+            .btn-continue-shopping:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 20px rgba(139, 69, 19, 0.3);
+            }
+            
+            .btn-checkout {
+                background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+                color: #8B4513;
+                border: none;
+                padding: 15px 40px;
+                border-radius: 25px;
+                font-weight: 700;
+                font-size: 1.1rem;
+                transition: all 0.3s ease;
+                width: 100%;
+            }
+            
+            .btn-checkout:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(255, 193, 7, 0.4);
+            }
+            
+            /* Animation for cart items */
+            @keyframes slideIn {
+                from {
+                    opacity: 0;
+                    transform: translateX(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            .cart-item {
+                animation: slideIn 0.5s ease-out;
+            }
+            
+            /* Responsive styles */
+            @media (max-width: 768px) {
+                .cart-table thead {
+                    display: none;
+                }
+                
+                .cart-table tbody tr {
+                    display: block;
+                    margin-bottom: 20px;
+                    border: 2px solid rgba(139, 69, 19, 0.1);
+                    border-radius: 10px;
+                    padding: 15px;
+                }
+                
+                .cart-table tbody td {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 10px;
+                    border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+                }
+                
+                .cart-table tbody td:before {
+                    content: attr(data-label);
+                    font-weight: bold;
+                    color: #8B4513;
+                    min-width: 120px;
+                }
+                
+                .cart-product-img {
+                    width: 60px;
+                    height: 60px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- Spinner Start -->
+        <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-grow" style="color: #8B4513;" role="status"></div>
+        </div>
+        <!-- Spinner End -->
+
+        <!-- Navbar Start -->
+        <div class="container-fluid fixed-top">
+            <!-- Topbar with gradient -->
+            <div class="container-fluid topbar d-none d-lg-block" style="background: linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #654321 100%);">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center py-2">
+                        <div class="top-info">
+                            <small class="me-4">
+                                <i class="fas fa-map-marker-alt me-2" style="color: #FFD700;"></i>
+                                <a href="#" class="text-white text-decoration-none">GARDEN KARACHI, PAKISTAN</a>
+                            </small>
+                            <small class="me-4">
+                                <i class="fas fa-envelope me-2" style="color: #FFD700;"></i>
+                                <a href="mailto:PakDryFruitBazaar@gmail.com" class="text-white text-decoration-none">MaruDryFruits@gmail.com</a>
+                            </small>
+                            <small>
+                                <i class="fas fa-phone-alt me-2" style="color: #FFD700;"></i>
+                                <a href="tel:+923001234567" class="text-white text-decoration-none">+92 300 1234567</a>
+                            </small>
+                        </div>
+                        <div class="top-link">
+                            <a href="#" class="text-white text-decoration-none">
+                                <small class="mx-2"><i class="fas fa-shield-alt me-1"></i> Privacy Policy</small>
+                            </a>
+                            <span class="text-white mx-1">|</span>
+                            <a href="#" class="text-white text-decoration-none">
+                                <small class="mx-2"><i class="fas fa-file-contract me-1"></i> Terms of Use</small>
+                            </a>
+                            <span class="text-white mx-1">|</span>
+                            <a href="#" class="text-white text-decoration-none">
+                                <small class="mx-2"><i class="fas fa-exchange-alt me-1"></i> Returns</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Navbar -->
+            <div class="container-fluid main-navbar" style=" backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(139, 69, 19, 0.1);">
+                <div class="container px-0">
+                    <nav class="navbar navbar-expand-xl navbar-light py-0">
+                        <!-- Logo/Brand -->
+                        <a href="index.html" class="navbar-brand py-3">
+                            <div class="d-flex align-items-center">
+                                <div class="logo-icon me-2" style="
+                                    width: 45px;
+                                    height: 45px;
+                                    background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+                                    border-radius: 50%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    box-shadow: 0 4px 10px rgba(139, 69, 19, 0.2);
+                                ">
+                                    <i class="fas fa-seedling text-white"></i>
+                                </div>
+                                <div>
+                                    <h1 class="mb-0" style="
+                                        font-family: 'Raleway', sans-serif;
+                                        font-weight: 800;
+                                        font-size: 1.8rem;
+                                        background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #A0522D 100%);
+                                        -webkit-background-clip: text;
+                                        -webkit-text-fill-color: transparent;
+                                        background-clip: text;
+                                        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+                                        letter-spacing: 0.5px;
+                                    ">
+                                       Maru Dry Fruits 
+                                    </h1>
+                                    <small class="text-muted" style="font-size: 0.75rem; letter-spacing: 1.5px;">
+                                        <i class="fas fa-star text-warning me-1"></i> PREMIUM QUALITY SINCE 1995
+                                    </small>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Mobile Toggle Button -->
+                        <button class="navbar-toggler border-0 py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+                            style="background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%); border-radius: 8px;">
+                            <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+                        </button>
+
+                        <!-- Navbar Menu -->
+                        <div class="collapse navbar-collapse" id="navbarCollapse">
+                            <div class="navbar-nav mx-auto" style="font-family: 'Raleway', sans-serif;">
+                                <a href="index.html" class="nav-item nav-link position-relative mx-2 py-3">
+                                    <i class="fas fa-home me-2"></i>
+                                    Home
+                                </a>
+                                
+                                <a href="shop.html" class="nav-item nav-link position-relative mx-2 py-3">
+                                    <i class="fas fa-store me-2"></i>
+                                    Shop
+                                </a>
+                                
+                                <a href="shop-detail.html" class="nav-item nav-link position-relative mx-2 py-3">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Products
+                                </a>
+                                
+                                <div class="nav-item dropdown position-relative mx-2">
+                                    <a href="#" class="nav-link dropdown-toggle py-3 active" data-bs-toggle="dropdown">
+                                        <i class="fas fa-layer-group me-2"></i>
+                                        More
+                                    </a>
+                                    <div class="dropdown-menu m-0 p-0 border-0 shadow-lg" style="
+                                        min-width: 220px;
+                                        border-radius: 12px;
+                                        overflow: hidden;
+                                        background: rgba(255, 255, 255, 0.95);
+                                        backdrop-filter: blur(10px);
+                                    ">
+                                        <a href="cart.html" class="dropdown-item py-3 px-4 border-bottom active">
+                                            <i class="fas fa-shopping-cart me-2" style="color: #8B4513;"></i>
+                                            Cart
+                                        </a>
+                          
+                                        <a href="Checkoutpage.html" class="dropdown-item py-3 px-4 border-bottom">
+                                            <i class="fas fa-comments me-2" style="color: #8B4513;"></i>
+                                            Checkout
+                                        </a>
+                                         <a href="testimonial.html" class="dropdown-item py-3 px-4 border-bottom">
+                                            <i class="fas fa-comments me-2" style="color: #8B4513;"></i>
+                                            Testimonials
+                                        </a>
+                                        <a href="Specialoffer.html" class="dropdown-item py-3 px-4">
+                                            <i class="fas fa-tag me-2" style="color: #8B4513;"></i>
+                                            Special Offers
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <a href="contact.html" class="nav-item nav-link position-relative mx-2 py-3">
+                                    <i class="fas fa-phone-alt me-2"></i>
+                                    Contact
+                                </a>
+                            </div>
+
+                            <!-- Right Side Icons -->
+                            <div class="d-flex align-items-center ms-xl-3">
+                                <!-- Search Button -->
+                                <button class="btn-search btn border-0 btn-md-square rounded-circle me-3" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#searchModal"
+                                        style="
+                                            width: 45px;
+                                            height: 45px;
+                                            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+                                            transition: all 0.3s ease;
+                                        ">
+                                    <i class="fas fa-search text-white"></i>
+                                </button>
+
+                                <!-- Cart with Badge -->
+                                <a href="cart.html" class="position-relative me-3" style="text-decoration: none;">
+                                    <div class="cart-icon" style="
+                                        width: 45px;
+                                        height: 45px;
+                                        background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+                                        border-radius: 50%;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        box-shadow: 0 4px 10px rgba(139, 69, 19, 0.2);
+                                        transition: all 0.3s ease;
+                                    ">
+                                        <i class="fa fa-shopping-bag fa-lg text-white"></i>
+                                    </div>
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill" 
+                                          style="
+                                            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+                                            color: #8B4513;
+                                            font-weight: 700;
+                                            font-size: 0.75rem;
+                                            min-width: 22px;
+                                            height: 22px;
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            border: 2px solid white;
+                                          ">
+                                        3
+                                    </span>
+                                </a>
+
+                                <!-- User Account -->
+                                <a href="account.html" class="my-auto" style="text-decoration: none;">
+                                    <div class="user-icon" style="
+                                        width: 45px;
+                                        height: 45px;
+                                        background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+                                        border-radius: 50%;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        box-shadow: 0 4px 10px rgba(139, 69, 19, 0.2);
+                                        transition: all 0.3s ease;
+                                    ">
+                                        <i class="fas fa-user fa-lg text-white"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <!-- Navbar End -->
+
+        <!-- Modal Search Start -->
+        <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-fullscreen">
+                <div class="modal-content rounded-0">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Search by keyword</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body d-flex align-items-center">
+                        <div class="input-group w-75 mx-auto d-flex">
+                            <input type="search" class="form-control p-3" placeholder="Search dry fruits..." aria-describedby="search-icon-1">
+                            <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal Search End -->
+
+        <!-- Cart Page Header -->
+        <div class="container-fluid page-header cart-page-header py-5">
+            <div class="container py-5 text-center position-relative">
+                <h1 class="display-3 text-white fw-bold">Shopping Cart</h1>
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-warning">Home</a></li>
+                    <li class="breadcrumb-item"><a href="shop.html" class="text-warning">Shop</a></li>
+                    <li class="breadcrumb-item active text-white">Your Cart</li>
+                </ol>
+            </div>
+        </div>
+        <!-- Cart Page Header End -->
+
+        <!-- Cart Page Content -->
+        <div class="container-fluid py-5" style="background: linear-gradient(135deg, #f9f3e9 0%, #fff8e1 100%);">
+            <div class="container py-5">
+                <!-- Cart Items Section -->
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="cart-table mb-5">
+                            <table class="table">
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Product</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Price</th>
+                                    <th scope="col">Quantity</th>
+                                    <th scope="col">Total</th>
+                                    <th scope="col">Action</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="cart-item">
+                                        <td data-label="Product">
+                                            <div class="d-flex align-items-center">
+                                                <img src="img/almonds2.jpg" class="cart-product-img me-3" alt="California Almonds">
+                                            </div>
+                                        </td>
+                                        <td data-label="Name">
+                                            <div class="mt-3">
+                                                <h6 class="mb-1" style="color: #8B4513;">California Almonds</h6>
+                                                <small class="text-muted">Premium Quality</small>
+                                            </div>
+                                        </td>
+                                        <td data-label="Price">
+                                            <p class="mb-0 mt-3 fw-bold" style="color: #D2691E;">₨ 2,499/kg</p>
+                                        </td>
+                                        <td data-label="Quantity">
+                                            <div class="input-group quantity mt-3 quantity-control">
+                                                <button class="btn btn-minus quantity-btn">
+                                                    <i class="fa fa-minus"></i>
+                                                </button>
+                                                <input type="text" class="form-control quantity-input" value="2">
+                                                <button class="btn btn-plus quantity-btn">
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <td data-label="Total">
+                                            <p class="mb-0 mt-3 fw-bold" style="color: #8B4513;">₨ 4,998</p>
+                                        </td>
+                                        <td data-label="Action">
+                                            <button class="btn remove-btn mt-3">
+                                                <i class="fa fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="cart-item">
+                                        <td data-label="Product">
+                                            <div class="d-flex align-items-center">
+                                                <img src="img/cashew2.jpg" class="cart-product-img me-3" alt="Premium Cashews">
+                                            </div>
+                                        </td>
+                                        <td data-label="Name">
+                                            <div class="mt-3">
+                                                <h6 class="mb-1" style="color: #8B4513;">Premium Cashews</h6>
+                                                <small class="text-muted">W-240 Grade</small>
+                                            </div>
+                                        </td>
+                                        <td data-label="Price">
+                                            <p class="mb-0 mt-3 fw-bold" style="color: #D2691E;">₨ 3,599/kg</p>
+                                        </td>
+                                        <td data-label="Quantity">
+                                            <div class="input-group quantity mt-3 quantity-control">
+                                                <button class="btn btn-minus quantity-btn">
+                                                    <i class="fa fa-minus"></i>
+                                                </button>
+                                                <input type="text" class="form-control quantity-input" value="1">
+                                                <button class="btn btn-plus quantity-btn">
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <td data-label="Total">
+                                            <p class="mb-0 mt-3 fw-bold" style="color: #8B4513;">₨ 3,599</p>
+                                        </td>
+                                        <td data-label="Action">
+                                            <button class="btn remove-btn mt-3">
+                                                <i class="fa fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="cart-item">
+                                        <td data-label="Product">
+                                            <div class="d-flex align-items-center">
+                                                <img src="img/Pistacho.jpg" class="cart-product-img me-3" alt="Fresh Pistachios">
+                                            </div>
+                                        </td>
+                                        <td data-label="Name">
+                                            <div class="mt-3">
+                                                <h6 class="mb-1" style="color: #8B4513;">Fresh Pistachios</h6>
+                                                <small class="text-muted">Naturally Opened</small>
+                                            </div>
+                                        </td>
+                                        <td data-label="Price">
+                                            <p class="mb-0 mt-3 fw-bold" style="color: #D2691E;">₨ 4,299/kg</p>
+                                        </td>
+                                        <td data-label="Quantity">
+                                            <div class="input-group quantity mt-3 quantity-control">
+                                                <button class="btn btn-minus quantity-btn">
+                                                    <i class="fa fa-minus"></i>
+                                                </button>
+                                                <input type="text" class="form-control quantity-input" value="3">
+                                                <button class="btn btn-plus quantity-btn">
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <td data-label="Total">
+                                            <p class="mb-0 mt-3 fw-bold" style="color: #8B4513;">₨ 12,897</p>
+                                        </td>
+                                        <td data-label="Action">
+                                            <button class="btn remove-btn mt-3">
+                                                <i class="fa fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Coupon Section -->
+                        <div class="coupon-section mb-4">
+                            <h4 class="mb-4" style="color: #8B4513;">
+                                <i class="fas fa-tag text-warning me-2"></i>Have a Coupon?
+                            </h4>
+                            <div class="input-group">
+                                <input type="text" class="form-control coupon-input" placeholder="Enter coupon code...">
+                                <button class="btn" style="
+                                    background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+                                    color: white;
+                                    border-radius: 25px;
+                                    padding: 12px 30px;
+                                    margin-left: 15px;
+                                    transition: all 0.3s ease;
+                                " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 5px 15px rgba(139, 69, 19, 0.3)'" 
+                                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                                    Apply Coupon
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Continue Shopping Button -->
+                        <div class="text-start">
+                            <a href="shop.html" class="btn btn-continue-shopping">
+                                <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="col-lg-4">
+                        <div class="cart-summary mb-4">
+                            <h3 class="mb-4">Order Summary</h3>
+                            
+                            <div class="summary-item">
+                                <span>Subtotal</span>
+                                <span class="fw-bold">₨ 21,494</span>
+                            </div>
+                            
+                            <div class="summary-item">
+                                <span>Discount</span>
+                                <span class="text-success fw-bold">-₨ 1,389</span>
+                            </div>
+                            
+                            <div class="summary-item">
+                                <span>Shipping</span>
+                                <span>₨ 834</span>
+                            </div>
+                            
+                            <div class="summary-item">
+                                <span>Tax</span>
+                                <span>₨ 792</span>
+                            </div>
+                            
+                            <div class="summary-item">
+                                <span style="font-size: 1.2rem;">Total</span>
+                                <span style="font-size: 1.2rem; color: #8B4513;">₨ 21,731</span>
+                            </div>
+                            
+                            <!-- Shipping Info -->
+                            <div class="mt-4">
+                                <p class="text-muted mb-2">
+                                    <i class="fas fa-shipping-fast text-warning me-2"></i>
+                                    Free shipping on orders over ₨ 27,800
+                                </p>
+                                <p class="text-muted">
+                                    <i class="fas fa-clock text-warning me-2"></i>
+                                    Estimated delivery: 2-3 business days
+                                </p>
+                            </div>
+                            
+                            <!-- Checkout Button -->
+                            <div class="mt-4 pt-3">
+                                <a href="checkout.html" class="btn btn-checkout">
+                                    <i class="fas fa-lock me-2"></i>Proceed to Checkout
+                                </a>
+                            </div>
+                            
+                            <!-- Payment Methods -->
+                            <div class="mt-4 pt-3 border-top">
+                                <p class="text-muted mb-2">Secure Payment</p>
+                                <img src="img/payment.png" class="img-fluid" alt="Payment Methods" style="max-width: 200px;">
+                            </div>
+                        </div>
+
+                        <!-- Cart Tips -->
+                        <div class="bg-white rounded p-4 border" style="border-color: #FFD700 !important;">
+                            <h5 class="mb-3" style="color: #8B4513;">
+                                <i class="fas fa-lightbulb text-warning me-2"></i>Cart Tips
+                            </h5>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Mix & match for bulk discounts
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Free shipping over ₨ 27,800
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Fresh stock updated daily
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    30-day return policy
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Cart Page Content End -->
+
+        <!-- Footer (Same as index.html) -->
+        <!-- Footer Start -->
+        <div class="container-fluid bg-dark text-white-50 footer pt-5 mt-5" style="
+            background: linear-gradient(135deg, #2c1810 0%, #3d2415 30%, #2c1810 100%);
+            border-top: 3px solid rgba(210, 105, 30, 0.5);
+        ">
+            <div class="container py-5">
+                <div class="pb-4 mb-4" style="border-bottom: 2px solid rgba(255, 215, 0, 0.3);">
+                    <div class="row g-4 align-items-center">
+                        <!-- Logo Section -->
+                        <div class="col-lg-3">
+                            <a href="#" class="text-decoration-none">
+                                <div class="d-flex align-items-center">
+                                    <div class="logo-icon me-3" style="
+                                        width: 60px;
+                                        height: 60px;
+                                        background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+                                        border-radius: 50%;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        box-shadow: 0 4px 15px rgba(210, 105, 30, 0.4);
+                                    ">
+                                        <i class="fas fa-seedling fa-2x text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h1 class="text-warning mb-0" style="
+                                            font-family: 'Raleway', sans-serif;
+                                            font-weight: 800;
+                                            font-size: 1.8rem;
+                                            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+                                        ">Maru Dry Fruits </h1>
+                                        <p class="text-light mb-0" style="
+                                            font-size: 0.85rem;
+                                            letter-spacing: 1.5px;
+                                            opacity: 0.9;
+                                        "><i class="fas fa-star text-warning me-1"></i> Premium Quality Since 1995</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <!-- Newsletter Section -->
+                        <div class="col-lg-6">
+                            <div class="position-relative mx-auto">
+                                <input class="form-control border-0 w-100 py-3 px-4 rounded-pill" 
+                                       type="email" 
+                                       placeholder="Enter your email for offers..."
+                                       style="
+                                         background: rgba(255, 255, 255, 0.1);
+                                         color: white;
+                                         border: 1px solid rgba(255, 215, 0, 0.3) !important;
+                                       ">
+                                <button type="submit" 
+                                        class="btn btn-warning border-0 py-3 px-4 position-absolute rounded-pill text-dark fw-bold" 
+                                        style="
+                                          top: 0; 
+                                          right: 0;
+                                          background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+                                          box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+                                          transition: all 0.3s ease;
+                                        "
+                                        onmouseover="this.style.transform='scale(1.05)';"
+                                        onmouseout="this.style.transform='scale(1)';">
+                                    Subscribe Now
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <div class="col-lg-3">
+                            <div class="d-flex justify-content-end pt-3">
+                                <a class="btn btn-outline-warning me-2 btn-md-square rounded-circle" href=""
+                                   style="
+                                     width: 45px;
+                                     height: 45px;
+                                     display: flex;
+                                     align-items: center;
+                                     justify-content: center;
+                                     border: 2px solid rgba(255, 215, 0, 0.5);
+                                     transition: all 0.3s ease;
+                                   "
+                                   onmouseover="this.style.background='linear-gradient(135deg, #FFD700 0%, #FFA500 100%)'; this.style.transform='translateY(-3px)';"
+                                   onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
+                                    <i class="fab fa-facebook-f text-warning"></i>
+                                </a>
+                                <a class="btn btn-outline-warning me-2 btn-md-square rounded-circle" href=""
+                                   style="
+                                     width: 45px;
+                                     height: 45px;
+                                     display: flex;
+                                     align-items: center;
+                                     justify-content: center;
+                                     border: 2px solid rgba(255, 215, 0, 0.5);
+                                     transition: all 0.3s ease;
+                                   "
+                                   onmouseover="this.style.background='linear-gradient(135deg, #FFD700 0%, #FFA500 100%)'; this.style.transform='translateY(-3px)';"
+                                   onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
+                                    <i class="fab fa-instagram text-warning"></i>
+                                </a>
+                                <a class="btn btn-outline-warning me-2 btn-md-square rounded-circle" href=""
+                                   style="
+                                     width: 45px;
+                                     height: 45px;
+                                     display: flex;
+                                     align-items: center;
+                                     justify-content: center;
+                                     border: 2px solid rgba(255, 215, 0, 0.5);
+                                     transition: all 0.3s ease;
+                                   "
+                                   onmouseover="this.style.background='linear-gradient(135deg, #FFD700 0%, #FFA500 100%)'; this.style.transform='translateY(-3px)';"
+                                   onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
+                                    <i class="fab fa-whatsapp text-warning"></i>
+                                </a>
+                                <a class="btn btn-outline-warning btn-md-square rounded-circle" href=""
+                                   style="
+                                     width: 45px;
+                                     height: 45px;
+                                     display: flex;
+                                     align-items: center;
+                                     justify-content: center;
+                                     border: 2px solid rgba(255, 215, 0, 0.5);
+                                     transition: all 0.3s ease;
+                                   "
+                                   onmouseover="this.style.background='linear-gradient(135deg, #FFD700 0%, #FFA500 100%)'; this.style.transform='translateY(-3px)';"
+                                   onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
+                                    <i class="fab fa-youtube text-warning"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Footer Content -->
+                <div class="row g-5">
+                    <!-- Why Choose Us -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-item">
+                            <h4 class="text-warning mb-4" style="
+                                font-weight: 700;
+                                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                                position: relative;
+                                display: inline-block;
+                            ">
+                                Why Choose Us?
+                                <span style="
+                                    position: absolute;
+                                    bottom: -5px;
+                                    left: 0;
+                                    width: 50px;
+                                    height: 3px;
+                                    background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+                                    border-radius: 2px;
+                                "></span>
+                            </h4>
+                            <p class="mb-4 text-white-50" style="line-height: 1.8;">
+                                We provide 100% natural, premium quality dry fruits sourced directly from farms. 
+                                Our products are fresh, nutritious, and delivered to your doorstep.
+                            </p>
+                            <a href="#" class="btn border-warning py-2 px-4 rounded-pill text-warning fw-bold"
+                               style="
+                                 border: 2px solid rgba(255, 215, 0, 0.5);
+                                 transition: all 0.3s ease;
+                               "
+                               onmouseover="this.style.background='linear-gradient(135deg, #FFD700 0%, #FFA500 100%)'; this.style.color='#2c1810'; this.style.transform='translateY(-2px)';"
+                               onmouseout="this.style.background='transparent'; this.style.color='#FFD700'; this.style.transform='translateY(0)';">
+                                <i class="fas fa-info-circle me-2"></i>Read More
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Shop Info -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="d-flex flex-column text-start footer-item">
+                            <h4 class="text-light mb-3">Shop Info</h4>
+                            <a class="btn-link" href="#">About Us</a>
+                            <a class="btn-link" href="contact.html">Contact Us</a>
+                            <a class="btn-link" href="#">Privacy Policy</a>
+                            <a class="btn-link" href="#">Terms & Condition</a>
+                            <a class="btn-link" href="#">Return Policy</a>
+                            <a class="btn-link" href="#">FAQs & Help</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Account -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="d-flex flex-column text-start footer-item">
+                            <h4 class="text-light mb-3">Account</h4>
+                            <a class="btn-link" href="#">My Account</a>
+                            <a class="btn-link" href="shop.html">Shop details</a>
+                            <a class="btn-link" href="cart.html">Shopping Cart</a>
+                            <a class="btn-link" href="#">Wishlist</a>
+                            <a class="btn-link" href="#">Order History</a>
+                            <a class="btn-link" href="#">International Orders</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-item">
+                            <h4 class="text-light mb-3">Contact</h4>
+                            <p>Garden Karachi, Pakistan</p>
+                            <p>MaruDryFruits@gmail.com</p>
+                            <p>+92 300 1234567</p>
+                            <p>Payment Accepted</p>
+                            <img src="img/payment.png" class="img-fluid" alt="Payment Methods">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Copyright Start -->
+        <div class="container-fluid copyright bg-dark py-4" style="
+            background: linear-gradient(135deg, #1a0f0a 0%, #2c1810 100%) !important;
+            border-top: 1px solid rgba(210, 105, 30, 0.3);
+        ">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        <span class="text-light">
+                            <a href="#" class="text-light text-decoration-none" style="font-weight: 600;">
+                                <i class="fas fa-copyright text-warning me-2"></i>
+                                Maru Dry Fruits 
+                            </a>, All rights reserved.
+                        </span>
+                    </div>
+                    <div class="col-md-6 my-auto text-center text-md-end text-white">
+                        Designed with <i class="fas fa-heart text-danger" style="animation: heartbeat 1.5s infinite;"></i> for Fresh Dry Fruits
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Copyright End -->
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-warning border-3 border-warning rounded-circle back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+        <!-- JavaScript Libraries -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/lightbox/js/lightbox.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+        
+        <script>
+            // Quantity Control
+            document.querySelectorAll('.btn-minus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.parentNode.parentNode.querySelector('.quantity-input');
+                    let value = parseInt(input.value);
+                    if (value > 1) {
+                        input.value = value - 1;
+                        updateCartTotal();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.btn-plus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.parentNode.parentNode.querySelector('.quantity-input');
+                    let value = parseInt(input.value);
+                    input.value = value + 1;
+                    updateCartTotal();
+                });
+            });
+
+            // Remove Item
+            document.querySelectorAll('.remove-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    row.style.opacity = '0';
+                    row.style.transform = 'translateX(20px)';
+                    setTimeout(() => {
+                        row.remove();
+                        updateCartTotal();
+                    }, 300);
+                });
+            });
+
+            // Update Cart Total
+            function updateCartTotal() {
+                let subtotal = 0;
+                document.querySelectorAll('tbody tr').forEach(row => {
+                    const price = parseFloat(row.querySelector('td:nth-child(3)').textContent.replace('₨ ', '').replace('/kg', '').replace(/,/g, ''));
+                    const quantity = parseInt(row.querySelector('.quantity-input').value);
+                    const total = price * quantity;
+                    row.querySelector('td:nth-child(5)').textContent = '₨ ' + total.toLocaleString('en-PK');
+                    subtotal += total;
+                });
+                
+                const discount = 1389.00;
+                const shipping = 834.00;
+                const tax = subtotal * 0.05;
+                const total = subtotal - discount + shipping + tax;
+                
+                // Update summary
+                document.querySelector('.summary-item:nth-child(1) span:last-child').textContent = '₨ ' + subtotal.toLocaleString('en-PK');
+                document.querySelector('.summary-item:nth-child(3) span:last-child').textContent = '₨ ' + discount.toLocaleString('en-PK');
+                document.querySelector('.summary-item:nth-child(4) span:last-child').textContent = '₨ ' + shipping.toLocaleString('en-PK');
+                document.querySelector('.summary-item:nth-child(5) span:last-child').textContent = '₨ ' + tax.toLocaleString('en-PK');
+                document.querySelector('.summary-item:last-child span:last-child').textContent = '₨ ' + total.toLocaleString('en-PK');
+            }
+
+            // Initialize cart total
+            document.addEventListener('DOMContentLoaded', updateCartTotal);
+        </script>
+    </body>
+</html>
